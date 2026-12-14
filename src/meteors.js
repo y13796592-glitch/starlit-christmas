@@ -13,8 +13,10 @@ const vertexShader = `
 
   void main() {
     float ambientAge = mod(uTime - aTiming.x, aTiming.y);
+    float rainAge = mod(uTime - 6.2 - aTiming.w, 14.0);
+    float backgroundAge = min(ambientAge, rainAge);
     float showerAge = uTime - uShower - aTiming.w;
-    float age = mix(ambientAge, showerAge, step(0.0, showerAge) * step(showerAge, aTiming.z));
+    float age = mix(backgroundAge, showerAge, step(0.0, showerAge) * step(showerAge, aTiming.z));
     float progress = clamp(age / aTiming.z, 0.0, 1.0);
     vec2 heading = normalize(vec2(-1.0, -aPath.z));
     vec2 across = vec2(-heading.y, heading.x);
@@ -38,14 +40,14 @@ const fragmentShader = `
   void main() {
     float trail = clamp(vTrail.x, 0.0, 1.0);
     float width = mix(24.0, 3.0, trail);
-    float tail = pow(trail, 2.1) * (1.0 - smoothstep(0.995, 1.025, vTrail.x));
+    float tail = pow(trail, 1.64) * (1.0 - smoothstep(0.995, 1.025, vTrail.x));
     float core = exp(-abs(vTrail.y) * width * 3.0) * tail;
     float haze = exp(-abs(vTrail.y) * width) * tail;
     vec2 headPoint = vec2((vTrail.x - 1.0) * 17.2, vTrail.y);
     float head = exp(-dot(headPoint, headPoint) * 14.0);
     float glow = exp(-dot(headPoint, headPoint) * 3.5);
     vec3 tint = mix(vTint, vec3(1.0, 0.96, 0.91), head * 0.82 + core * 0.15);
-    gl_FragColor = vec4(tint, (core * 0.62 + haze * 0.24 + head * 0.64 + glow * 0.23) * vLight * uBrightness);
+    gl_FragColor = vec4(tint, (core * 0.70 + haze * 0.35 + head * 0.78 + glow * 0.26) * vLight * uBrightness);
     #include <colorspace_fragment>
   }
 `;
@@ -62,13 +64,13 @@ export function makeMeteors(quality) {
   const colors = ['#ffdbae', '#ecb8ff', '#afc8ff', '#f5aacd', '#c8e2ff'].map(color => new THREE.Color(color));
   for (let i = 0; i < count; i++) {
     const landmark = i < 3;
-    const x = landmark ? [0.91, 0.36, 1.1][i] : 0.14 + (i * 0.618034 % 1) * 1.15;
+    const x = landmark ? [1.10, 0.47, 1.22][i] : 0.28 + (i * 0.618034 % 1) * 1.05;
     const y = landmark ? [0.86, 0.78, 0.62][i] : 0.48 + (i * 0.414214 % 1) * 0.67;
-    const length = landmark ? [0.23, 0.16, 0.21][i] : 0.07 + Math.random() ** 1.5 * 0.17;
+    const length = landmark ? [0.28, 0.18, 0.24][i] : 0.095 + Math.random() ** 1.5 * 0.18;
     paths.set([x, y, 0.38 + Math.random() * 0.33, length], i * 4);
     timing.set([
       landmark ? [0.58, 2.26, 3.52][i] : 1.4 + Math.random() * 14,
-      9.8 + Math.random() * 10.5,
+      7.7 + Math.random() * 9.4,
       (landmark ? 1.35 : 0.78) + Math.random() * 0.58,
       i * (i < 3 ? 0.22 : 0.105) + Math.random() * 0.31,
     ], i * 4);
@@ -92,7 +94,7 @@ export function makeMeteors(quality) {
     render(time, mode, still) {
       mesh.visible = !still;
       uniforms.uTime.value = time;
-      uniforms.uBrightness.value = mode === 'tree' || mode === 'opening' ? .94 : .53;
+      uniforms.uBrightness.value = mode === 'tree' || mode === 'opening' ? 1.1 : .61;
     },
   };
 }

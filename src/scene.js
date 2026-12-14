@@ -416,6 +416,7 @@ export function createScene(stage, layer, options, onSelect) {
       if (kind === mode) return;
       lastTarget = mode;
       mode = kind;
+      if (kind === 'tree' && lastTarget === 'opening') meteors.shower(clock + 1.22);
       photos.setMode(kind);
       tween?.kill();
       const previous = progress.value;
