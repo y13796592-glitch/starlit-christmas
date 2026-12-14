@@ -1,0 +1,47 @@
+{
+  "title": "星落圣诞夜",
+  "englishTitle": "Starlit Christmas",
+  "people": {
+    "sender": "星星",
+    "senderNickname": "星星",
+    "recipient": "雪夜",
+    "recipientNickname": "雪夜",
+    "initials": "星落成愿"
+  },
+  "anniversary": "2025-12-25",
+  "giftDate": "2026-12-25",
+  "timeZone": "Asia/Shanghai",
+  "photos": [
+    {"id":"01","title":"玻璃月亮","caption":"月亮落在松林的肩上。","src":"assets/demo/01.webp","width":480,"height":560},
+    {"id":"02","title":"北方绿光","caption":"夜空也有它的呼吸。","src":"assets/demo/02.webp","width":480,"height":560},
+    {"id":"03","title":"淡雪","caption":"雪落下来的时候，世界安静了一拍。","src":"assets/demo/03.webp","width":480,"height":560},
+    {"id":"04","title":"山脊微光","caption":"远处的星，比山更晚入睡。","src":"assets/demo/04.webp","width":480,"height":560},
+    {"id":"05","title":"橙色长夜","caption":"把最后一点晚霞收进口袋。","src":"assets/demo/05.webp","width":480,"height":560},
+    {"id":"06","title":"紫色松林","caption":"从这里走，脚印会一直通向月亮。","src":"assets/demo/06.webp","width":480,"height":560},
+    {"id":"07","title":"雪线以北","caption":"风把雪吹得像碎星。","src":"assets/demo/07.webp","width":480,"height":560},
+    {"id":"08","title":"流星的信","caption":"如果看见流星，就留一个愿望给明天。","src":"assets/demo/08.webp","width":480,"height":560},
+    {"id":"09","title":"粉雾","caption":"夜色里藏着一点玫瑰的温度。","src":"assets/demo/09.webp","width":480,"height":560},
+    {"id":"10","title":"冷杉谷","caption":"每一棵冷杉都有自己的影子。","src":"assets/demo/10.webp","width":480,"height":560},
+    {"id":"11","title":"冬日余烬","caption":"留一盏暖灯，等夜归的人。","src":"assets/demo/11.webp","width":480,"height":560},
+    {"id":"12","title":"星光尽头","caption":"抬头，还有一颗星。","src":"assets/demo/12.webp","width":480,"height":560}
+  ],
+  "timeline": [
+    {"date":"冬至","title":"第一场雪","caption":"夜漫长，雪也落得慢。","photo":"03"},
+    {"date":"平安夜","title":"松林散步","caption":"从林间坡道走到月色下。","photo":"06"},
+    {"date":"圣诞夜","title":"抬头看流星","caption":"灯熄了一会儿，星星就都亮了。","photo":"08"},
+    {"date":"下一个冬天","title":"还有好多故事","caption":"给下一个冬天留一页空白。"}
+  ],
+  "highlights": {"opening":"01","voice":"02","gesture":"09","finale":"12","tree":["01","02","04","05","06","08","12"],"eggs":["07","11"]},
+  "audio": {"background":{"available":false},"confession":{"available":false}},
+  "letter": [
+    "亲爱的雪夜：",
+    "今夜有雪、流星和一棵闪闪发亮的树。愿你在某个普通的冬夜想起这些小小的光。",
+    "圣诞快乐。"
+  ],
+  "confessionScript":["让我们到露台上站一会儿。流星落得很快，愿望可以想得慢一点。"],
+  "openingLines":["松开丝带。","星光正在靠近。","圣诞快乐。"],
+  "creditsLines":["星星会慢慢落下。","愿望会慢慢抵达。","我们下个冬天再见。"],
+  "eggs":{"heart":"给你一颗永远温暖的心。","star":"看见流星的时候，许个愿吧。","gift":"今天的礼物，已经打开了。","snow":"一片雪花落在了树梢。","home":"给晚归的人留一盏灯。","top":"树梢替你记住了愿望。","badge":["冬夜观星人","你在松林里找齐了星星。"]},
+  "gestures":{"enabled":true},
+  "visual":{"quality":"auto","particles":15000}
+}

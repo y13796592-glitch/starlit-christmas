@@ -1,0 +1,22 @@
+{
+  "name": "starlit-christmas",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare:model": "node scripts/prepare-model.mjs",
+    "predev": "npm run prepare:model",
+    "dev": "vite",
+    "build": "npm run prepare:model && vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/logic.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "5.2.8",
+    "@mediapipe/tasks-vision": "0.10.32",
+    "gsap": "3.15.0",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "7.3.6"
+  }
+}

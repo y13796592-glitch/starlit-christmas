@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/vision/wasm/
+public/vision/*.task
+public/vision/*.partial
+.env*
+*.log
