@@ -27,6 +27,24 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Fetch the optional encrypted gift
+        if: vars.ENCRYPTED_GIFT_SOURCE != ''
+        uses: actions/checkout@v5
+        with:
+          repository: ${{ vars.ENCRYPTED_GIFT_SOURCE }}
+          ref: main
+          ssh-key: ${{ secrets.ENCRYPTED_GIFT_READ_KEY }}
+          persist-credentials: false
+          path: encrypted-gift
+      - name: Stage the encrypted gift
+        if: vars.ENCRYPTED_GIFT_SOURCE != ''
+        run: |
+          mkdir -p dist/gift
+          cat encrypted-gift/parts/*.bin > "$RUNNER_TEMP/private-gift.zip"
+          cp encrypted-gift/private-gift.sha256 "$RUNNER_TEMP/"
+          (cd "$RUNNER_TEMP" && sha256sum -c private-gift.sha256)
+          unzip -q "$RUNNER_TEMP/private-gift.zip" -d dist/gift
+          cp -r dist/vision dist/gift/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
